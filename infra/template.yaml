@@ -37,7 +37,7 @@ Resources:
     Properties:
       VpcId: !Ref FinLogixVPC
       CidrBlock: 10.20.1.0/24
-      AvailabilityZone: us-east-1a
+      AvailabilityZone: !Select [0, !GetAZs '']
       MapPublicIpOnLaunch: true
       Tags: [{ Key: Name, Value: FinLogix-Public-A }]
 
@@ -46,7 +46,7 @@ Resources:
     Properties:
       VpcId: !Ref FinLogixVPC
       CidrBlock: 10.20.2.0/24
-      AvailabilityZone: us-east-1b
+      AvailabilityZone: !Select [1, !GetAZs '']
       MapPublicIpOnLaunch: true
       Tags: [{ Key: Name, Value: FinLogix-Public-B }]
 
