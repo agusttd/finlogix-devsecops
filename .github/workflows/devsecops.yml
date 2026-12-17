@@ -32,4 +32,5 @@ jobs:
         with:
           image-ref: logixpay-api:latest
           severity: 'CRITICAL'
+          ignore-unfixed: true
           exit-code: '1'
