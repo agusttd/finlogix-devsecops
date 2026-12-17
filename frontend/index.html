@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LogixPortal — FinLogix Austral SpA</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f4f6f8; color: #1e293b; margin: 0; padding: 2rem; }
+    .card { max-width: 720px; margin: 0 auto; background: #fff; padding: 1.5rem 2rem; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    button { background: #425b55; color: #fff; border: none; padding: 0.6rem 1.2rem; border-radius: 4px; cursor: pointer; margin-right: 0.5rem; }
+    pre { background: #0f172a; color: #e2e8f0; padding: 1rem; border-radius: 6px; overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>LogixPortal — FinLogix Austral SpA</h1>
+    <p>Portal de trazabilidad y liquidaciones sobre arquitectura Multi-AZ en AWS.</p>
+    <div>
+      <button onclick="checkApi('/health')">Probar /health</button>
+      <button onclick="checkApi('/api/v1/liquidaciones')">Consultar Liquidaciones</button>
+    </div>
+    <h3>Respuesta de LogixPay-API:</h3>
+    <pre id="output">Haz clic en un botón para consultar la API a través del ALB...</pre>
+  </div>
+  <script>
+    async function checkApi(path) {
+      const out = document.getElementById('output');
+      try {
+        const res = await fetch(path);
+        const data = await res.json();
+        out.textContent = JSON.stringify(data, null, 2);
+      } catch (err) {
+        out.textContent = 'Error consultando ' + path + ': ' + err.message;
+      }
+    }
+  </script>
+</body>
+</html>
